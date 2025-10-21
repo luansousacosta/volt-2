@@ -3,143 +3,171 @@ import * as React from 'react';
 import AttributeGrid from '../components/AttributeGrid';
 import Container from '../components/Container';
 import Hero from '../components/Hero';
-import BlogPreviewGrid from '../components/BlogPreviewGrid';
-import Highlight from '../components/Highlight';
 import Layout from '../components/Layout/Layout';
-import ProductCollectionGrid from '../components/ProductCollectionGrid';
-import ProductCardGrid from '../components/ProductCardGrid';
 import Quote from '../components/Quote';
 import Title from '../components/Title';
 
-import { generateMockBlogData, generateMockProductData } from '../helpers/mock';
-
 import * as styles from './index.module.css';
-import { Link, navigate } from 'gatsby';
-import { toOptimizedImage } from '../helpers/general';
+
+const services = [
+  {
+    title: 'Sites institucionais',
+    description:
+      'Presença digital profissional com páginas rápidas, responsivas e pensadas para converter visitantes em clientes.',
+  },
+  {
+    title: 'Lojas virtuais',
+    description:
+      'Catálogo completo para seus produtos com checkout integrado, gestão simplificada e foco em aumento de vendas.',
+  },
+  {
+    title: 'Landing pages de campanhas',
+    description:
+      'Páginas direcionadas para lançamentos e captação de leads, otimizadas para SEO e mensuração de resultados.',
+  },
+];
+
+const projects = [
+  {
+    title: 'Cafeteria Horizonte',
+    description:
+      'Transformamos o cardápio e a agenda de eventos em um hub digital intuitivo que ajudou a triplicar as reservas semanais.',
+    highlights: ['Integração com Google Maps', 'Seção de eventos atualizada automaticamente', 'Blog com receitas da casa'],
+  },
+  {
+    title: 'Estúdio Core Fit',
+    description:
+      'Criamos uma experiência dinâmica para apresentar planos, horários e depoimentos reais dos alunos do estúdio de pilates.',
+    highlights: ['Área de alunos com planos personalizados', 'Automação de formulários de contato', 'Layout pensado para mobile'],
+  },
+  {
+    title: 'Florista Aurora',
+    description:
+      'Uma loja virtual completa com kits sazonais, assinatura de flores e entregas rastreáveis em tempo real.',
+    highlights: ['Checkout seguro', 'Gestão de assinatura', 'Painel para acompanhamento de pedidos'],
+  },
+];
+
+const testimonials = [
+  {
+    quote:
+      '“A Volt cuidou de tudo: identidade visual, conteúdo e estratégia. Em menos de dois meses dobramos o número de contatos qualificados.”',
+    author: 'Marina Costa — Cofundadora da Florista Aurora',
+  },
+  {
+    quote:
+      '“Nosso novo site está sempre atualizado e pronto para campanhas. A equipe é proativa e entrega sugestões antes mesmo que eu peça.”',
+    author: 'Renato Silva — Diretor do Estúdio Core Fit',
+  },
+];
 
 const IndexPage = () => {
-  const newArrivals = generateMockProductData(3, 'shirt');
-  const blogData = generateMockBlogData(3);
-
-  const goToShop = () => {
-    navigate('/shop');
-  };
+  const goToContact = React.useCallback(() => {
+    const section = document.getElementById('contato');
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
 
   return (
-    <Layout disablePaddingBottom>
-      {/* Hero Container */}
+    <Layout>
       <Hero
-        maxWidth={'500px'}
-        image={'/banner1.png'}
-        title={'Essentials for a cold winter'}
-        subtitle={'Discover Autumn Winter 2021'}
-        ctaText={'shop now'}
-        ctaAction={goToShop}
+        maxWidth={'620px'}
+        image={'/banner2.png'}
+        title={'Criamos sites modernos para negócios que querem crescer.'}
+        subtitle={'Somos a Volt Studio, especialistas em sites rápidos, acessíveis e prontos para gerar resultados.'}
+        ctaText={'Comece seu projeto'}
+        ctaAction={goToContact}
+        ctaStyle={styles.heroButton}
       />
 
-      {/* Message Container */}
-      <div className={styles.messageContainer}>
-        <p>
-          This is a demonstration of the Sydney theme for verse by{' '}
-          <span className={styles.gold}>matter design.</span>
-        </p>
-        <p>
-          wear by <span className={styles.gold}>sunspel</span> and{' '}
-          <span className={styles.gold}>scotch&soda</span>
-        </p>
-      </div>
-
-      {/* Collection Container */}
-      <div className={styles.collectionContainer}>
+      <section className={styles.section} id="servicos">
         <Container size={'large'}>
-          <Title name={'New Collection'} />
-          <ProductCollectionGrid />
-        </Container>
-      </div>
-
-      {/* New Arrivals */}
-      <div className={styles.newArrivalsContainer}>
-        <Container>
-          <Title name={'New Arrivals'} link={'/shop'} textLink={'view all'} />
-          <ProductCardGrid
-            spacing={true}
-            showSlider
-            height={480}
-            columns={3}
-            data={newArrivals}
+          <Title
+            name={'Soluções completas para sua presença digital'}
+            subtitle={'Do conceito ao lançamento, acompanhamos você em cada etapa do processo.'}
           />
+          <div className={styles.servicesGrid}>
+            {services.map((service) => (
+              <article className={styles.card} key={service.title}>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </article>
+            ))}
+          </div>
         </Container>
-      </div>
+      </section>
 
-      {/* Highlight  */}
-      <div className={styles.highlightContainer}>
-        <Container size={'large'} fullMobile>
-          <Highlight
-            image={'/highlight.png'}
-            altImage={'highlight image'}
-            miniImage={'/highlightmin.png'}
-            miniImageAlt={'mini highlight image'}
-            title={'Luxury Knitwear'}
-            description={`This soft lambswool jumper is knitted in Scotland, using yarn from one of the world's oldest spinners based in Fife`}
-            textLink={'shop now'}
-            link={'/shop'}
+      <section className={`${styles.section} ${styles.sectionAlt}`} id="projetos">
+        <Container size={'large'}>
+          <Title
+            name={'Projetos recentes'}
+            subtitle={'Alguns dos lançamentos que entregamos nos últimos meses.'}
           />
+          <div className={styles.projectsGrid}>
+            {projects.map((project) => (
+              <article className={`${styles.card} ${styles.projectCard}`} key={project.title}>
+                <div>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                </div>
+                <ul>
+                  {project.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
         </Container>
-      </div>
+      </section>
 
-      {/* Promotion */}
-      <div className={styles.promotionContainer}>
-        <Hero image={toOptimizedImage('/banner2.png')} title={`-50% off \n All Essentials`} />
-        <div className={styles.linkContainers}>
-          <Link to={'/shop'}>WOMAN</Link>
-          <Link to={'/shop'}>MAN</Link>
-        </div>
-      </div>
-
-      {/* Quote */}
       <Quote
         bgColor={'var(--standard-light-grey)'}
-        title={'about Sydney'}
-        quote={
-          '“We believe in two things: the pursuit of quality in everything we do, and looking after one another. Everything else should take care of itself.”'
-        }
+        title={'Nosso compromisso'}
+        quote={'“Cada site é construído com foco em performance, acessibilidade e facilidade de manutenção.”'}
       />
 
-      {/* Blog Grid */}
-      <div className={styles.blogsContainer}>
-        <Container size={'large'}>
-          <Title name={'Journal'} subtitle={'Notes on life and style'} />
-          <BlogPreviewGrid data={blogData} />
+      <section className={styles.section}>
+        <Container size={'medium'}>
+          <Title
+            name={'Clientes felizes, resultados reais'}
+            subtitle={'Histórias de empresas que confiam na Volt para contar sua história online.'}
+            maxWidth={'680px'}
+          />
+          <div className={styles.testimonialsGrid}>
+            {testimonials.map((item) => (
+              <blockquote className={styles.testimonial} key={item.author}>
+                <p>{item.quote}</p>
+                <cite>{item.author}</cite>
+              </blockquote>
+            ))}
+          </div>
         </Container>
-      </div>
+      </section>
 
-      {/* Promotion */}
-      <div className={styles.sustainableContainer}>
-        <Hero
-          image={toOptimizedImage('/banner3.png')}
-          title={'We are Sustainable'}
-          subtitle={
-            'From caring for our land to supporting our people, discover the steps we’re taking to do more for the world around us.'
-          }
-          ctaText={'read more'}
-          maxWidth={'660px'}
-          ctaStyle={styles.ctaCustomButton}
-        />
-      </div>
+      <section className={`${styles.section} ${styles.sectionCta}`} id="contato">
+        <Container size={'medium'}>
+          <Title
+            name={'Pronto para começar?'}
+            subtitle={'Conte sobre seu projeto e vamos criar um cronograma em até 24 horas úteis.'}
+            maxWidth={'620px'}
+          />
+          <p className={styles.ctaText}>
+            Preencha nosso briefing inicial ou fale diretamente com a equipe. Estamos prontos para entender suas metas e sugerir
+            o melhor formato de site para o seu negócio.
+          </p>
+          <div className={styles.ctaActions}>
+            <a className={styles.primaryButton} href="mailto:ola@voltstudio.com">
+              Enviar um e-mail
+            </a>
+            <a className={styles.secondaryButton} href="https://wa.me/5500000000000" target="_blank" rel="noreferrer">
+              Conversar no WhatsApp
+            </a>
+          </div>
+        </Container>
+      </section>
 
-      {/* Social Media */}
-      <div className={styles.socialContainer}>
-        <Title
-          name={'Styled by You'}
-          subtitle={'Tag @sydney to be featured.'}
-        />
-        <div className={styles.socialContentGrid}>
-          <img src={toOptimizedImage(`/social/socialMedia1.png`)} alt={'social media 1'} />
-          <img src={toOptimizedImage(`/social/socialMedia2.png`)} alt={'social media 2'} />
-          <img src={toOptimizedImage(`/social/socialMedia3.png`)} alt={'social media 3'} />
-          <img src={toOptimizedImage(`/social/socialMedia4.png`)} alt={'social media 4'} />
-        </div>
-      </div>
       <AttributeGrid />
     </Layout>
   );

@@ -1,115 +1,171 @@
-.root {
-
+.section {
+    padding: 96px 0;
 }
 
-.collectionContainer {
+.sectionAlt {
+    background: var(--standard-light-grey);
+}
+
+.sectionCta {
+    background: var(--standard-black);
+    color: var(--standard-white);
+    text-align: center;
+}
+
+.servicesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.projectsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.card {
+    background: var(--standard-white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 22px 44px rgba(36, 38, 41, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card h3 {
+    font-size: 22px;
+    line-height: 28px;
+}
+
+.card p {
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--standard-dark-grey);
+}
+
+.projectCard {
+    justify-content: space-between;
+}
+
+.projectCard ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--standard-dark-grey);
+}
+
+.projectCard li + li {
     margin-top: 8px;
 }
 
-.promotionContainer {
-    position: relative;
+.testimonialsGrid {
+    display: grid;
+    gap: 24px;
 }
 
-.promotionContainer h2 {
-    font-size: 52px;
-    line-height: 62px;
+.testimonial {
+    background: var(--standard-light-grey);
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(36, 38, 41, 0.08);
 }
 
-
-.messageContainer {
-    text-align: center;
-    padding: 60px 0px;
-    margin: 0px 30px;
-}
-
-.messageContainer p {
-    text-transform: uppercase;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 17px;
-    text-align: center;
-}
-
-.gold {
-    color: var(--standard-gold);
-}
-
-.contentTitle{
-    text-align: center;
-    font-weight: normal;
-    font-size: 42px;
-    line-height: 50px;
+.testimonial p {
+    font-size: 18px;
+    line-height: 28px;
     margin-bottom: 16px;
 }
 
-.newArrivalsContainer {
-    margin-top: 64px;
+.testimonial cite {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--standard-dark-grey);
 }
 
-.highlightContainer {
-    margin: 88px 0px;
+.sectionCta .card {
+    background: transparent;
+    box-shadow: none;
 }
 
-.linkContainers {
+.ctaText {
+    font-size: 18px;
+    line-height: 30px;
+    margin: 0 auto 32px auto;
+    max-width: 640px;
+    color: inherit;
+}
+
+.ctaActions {
     display: flex;
-    position: absolute;
-    transform: translate(-50%, 0%);
-    bottom: 64px;
-    left: 50%;
-    gap: 72px;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
-.ctaCustomButton {
-    margin-top: 50px;
+.primaryButton,
+.secondaryButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.linkContainers a {
+.primaryButton {
+    background: var(--standard-gold);
+    color: var(--standard-black);
+    box-shadow: 0 18px 32px rgba(255, 194, 55, 0.35);
+}
+
+.primaryButton:hover,
+.primaryButton:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(255, 194, 55, 0.45);
+}
+
+.secondaryButton {
+    border: 1px solid var(--standard-white);
     color: var(--standard-white);
-    border-bottom: 1px solid var(--standard-white);
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 17px;
-    text-transform: uppercase;
-    transition: all 0.3s ease-in-out;
 }
 
-.linkContainers a:hover {
-    color: var(--standard-gold);
-    border-bottom: 1px solid var(--standard-gold);
+.secondaryButton:hover,
+.secondaryButton:focus {
+    transform: translateY(-2px);
 }
 
-.blogsContainer {
-    margin-top: 96px;
+.heroButton {
+    background: var(--standard-gold) !important;
+    color: var(--standard-black) !important;
 }
 
-.sustainableContainer {
-    margin: 96px 40px 0px 40px;
+@media (max-width: 1024px) {
+    .servicesGrid,
+    .projectsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-.socialContainer {
-    margin-top: 64px;
-}
-
-.socialContentGrid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-}
-
-.socialContentGrid img {
-    width: 100%;
-    object-fit: cover;
-}
-
-@media (max-width: 800px) {
-    .sustainableContainer {
-        margin: 96px 0px 0px 0px;
+@media (max-width: 720px) {
+    .section {
+        padding: 64px 0;
     }
 
-    .socialContentGrid {
-        grid-template-columns: repeat(2, 1fr);
+    .servicesGrid,
+    .projectsGrid {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
     }
 
-    .highlightContainer {
-        margin: 88px 0px 40px 0px;
+    .card {
+        padding: 24px;
+    }
+
+    .ctaActions {
+        flex-direction: column;
     }
 }
