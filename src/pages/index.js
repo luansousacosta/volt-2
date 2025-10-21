@@ -48,6 +48,12 @@ const projects = [
   },
 ];
 
+const previewHighlights = [
+  'Fluxo de conteúdo pronto para publicar em qualquer CMS.',
+  'Componentes reutilizáveis que aceleram novas páginas e campanhas.',
+  'SEO técnico e métricas de performance monitoradas em tempo real.',
+];
+
 const testimonials = [
   {
     quote:
@@ -118,6 +124,80 @@ const IndexPage = () => {
                 </ul>
               </article>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className={`${styles.section} ${styles.previewSection}`} id="previa">
+        <Container size={'large'}>
+          <div className={styles.previewContent}>
+            <div className={styles.previewCopy}>
+              <Title
+                name={'Veja uma prévia da experiência'}
+                subtitle={'Apresentamos layout, fluxo de conteúdo e integrações antes da implementação final.'}
+                color={'var(--standard-white)'}
+                maxWidth={'520px'}
+              />
+              <p className={styles.previewDescription}>
+                Cada projeto começa com uma versão navegável que permite validar mensagens, interações e visual antes de entrar
+                em desenvolvimento. Assim, garantimos que sua equipe aprove o conceito com confiança.
+              </p>
+              <ul className={styles.previewHighlights}>
+                {previewHighlights.map((item) => (
+                  <li key={item}>
+                    <span className={styles.previewIcon} aria-hidden={'true'}>
+                      ✓
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.previewMockup}>
+              <div className={styles.previewBrowser}>
+                <div className={styles.previewBrowserBar}>
+                  <span />
+                  <span />
+                  <span />
+                </div>
+
+                <div className={styles.previewHero}>
+                  <div>
+                    <span className={styles.previewBadge}>Volt Studio</span>
+                    <h3>Site completo em 4 semanas</h3>
+                    <p>Copy alinhada à sua marca, animações suaves e páginas prontas para converter.</p>
+                  </div>
+                  <div className={styles.previewHeroCta}>
+                    <div className={styles.previewButton}>Vamos conversar</div>
+                    <span>Retorno em até 24h úteis</span>
+                  </div>
+                </div>
+
+                <div className={styles.previewGrid}>
+                  <div className={`${styles.previewCard} ${styles.previewCardHighlight}`}>
+                    <h4>Agendamento integrado</h4>
+                    <p>Integre com CRM, Google Calendar ou RD Station sem complicação.</p>
+                  </div>
+                  <div className={styles.previewCard}>
+                    <h4>Biblioteca de blocos</h4>
+                    <p>Seções moduladas para campanhas, lançamentos e novos produtos.</p>
+                  </div>
+                  <div className={styles.previewCard}>
+                    <h4>Analytics em foco</h4>
+                    <p>Eventos configurados e dashboards para acompanhamento de resultados.</p>
+                  </div>
+                </div>
+
+                <div className={styles.previewFooter}>
+                  <div className={styles.previewAvatar} aria-hidden={'true'} />
+                  <div>
+                    <strong>Dashboard de resultados</strong>
+                    <p>Visualize leads, agendamentos e funil de conversão em tempo real.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
